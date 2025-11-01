@@ -2,17 +2,15 @@
 
 void rmLn(int* ln)
 {
-  return;
+  delete ln;
 }
 
 void rmArr(int** arr, size_t rows)
 {
-  return;
-}
-
-int* makeLn(size_t n)
-{
-  return nullptr;
+  for(size_t i = 0; i < rows; ++i){
+    delete[] arr[i];
+  } 
+  delete arr;
 }
 
 int** makeArr(size_t n, const int* lns, size_t rows)
@@ -45,8 +43,8 @@ int main()
   int* lnt = nullptr;
   int* lns = nullptr;
   try{
-    lnt = makeLn(n);
-    lns = makeLn(n);
+    int* lnt = new int[n];
+    int* lns = new int[rows];
   } catch(const std::bad_alloc()){
     rmLn(lnt);
     rmLn(lns);
