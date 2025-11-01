@@ -15,7 +15,16 @@ void rmArr(int** arr, size_t rows)
 
 int** makeArr(size_t n, const int* lns, size_t rows)
 {
-  return nullptr;
+  int** arr = new int*[rows];
+  for(size_t i = 0; i < rows; ++i){
+    try{
+      arr[i] = new int[lns[i]];
+    } catch(std::bad_alloc()){
+      rmArr(arr, i);
+      throw std::bad_alloc();
+    }
+  }
+  return arr;
 }
 
 int** convert(const int* t, size_t n, const int* lns, size_t rows)
