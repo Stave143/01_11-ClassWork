@@ -67,8 +67,8 @@ int main()
   int* lnt = nullptr;
   int* lns = nullptr;
   try{
-    int* lnt = new int[n];
-    int* lns = new int[rows];
+    lnt = new int[n];
+    lns = new int[rows];
   } catch(const std::bad_alloc()){
     rmLn(lnt);
     rmLn(lns);
