@@ -13,7 +13,7 @@ void rmArr(int** arr, size_t rows)
   delete arr;
 }
 
-int** makeArr(size_t n, const int* lns, size_t rows)
+int** makeArr(const int* lns, size_t rows)
 {
   int** arr = new int*[rows];
   for(size_t i = 0; i < rows; ++i){
@@ -29,7 +29,15 @@ int** makeArr(size_t n, const int* lns, size_t rows)
 
 int** convert(const int* t, size_t n, const int* lns, size_t rows)
 {
-  return nullptr;
+  int** arr = makeArr(lns, rows);
+  int res = 0;
+  for(size_t i = 0; i < rows; ++i){
+    for(size_t j = 0; j < lns[i]; ++j){
+      arr[i][j] = t[res + j];
+    }
+    res += lns[i];
+  }
+  return arr;
 }
 
 void inputLn(int* ln, size_t n)
@@ -75,7 +83,7 @@ int main()
   }
   int** arr = nullptr;
   try{
-    arr = makeArr(n, lns, rows);
+    arr = makeArr(lns, rows);
   } catch(const std::bad_alloc()){
     rmArr(arr, rows);
     return 2;
